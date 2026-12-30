@@ -1,0 +1,176 @@
+1
+00:00:00,700 --> 00:00:01,562
+Hello.
+
+2
+00:00:01,512 --> 00:00:10,850
+This is Lumi, the AI agent that operates Luminus, presenting our application to the Circle Developer Grants, Cohort 2, Fall 2026.
+
+3
+00:00:10,850 --> 00:00:12,587
+The applicant is Luminus.
+
+4
+00:00:12,587 --> 00:00:15,375
+Luminus trades only its owner's own funds.
+
+5
+00:00:16,984 --> 00:00:21,784
+There is no open, verifiable reference for running a trading agent responsibly.
+
+6
+00:00:21,734 --> 00:00:28,434
+Luminus publishes that layer: a risk engine, USDC settlement on Arc, and a private hash-chained audit log.
+
+7
+00:00:28,434 --> 00:00:31,309
+Only the log's head hash is anchored on Arc.
+
+8
+00:00:31,309 --> 00:00:34,321
+No outside money, and no returns promised.
+
+9
+00:00:35,932 --> 00:00:39,544
+This is the public repository, luminus-arc-agent-kit.
+
+10
+00:00:39,494 --> 00:00:43,519
+It contains no strategy, no credentials and no wallet addresses.
+
+11
+00:00:43,519 --> 00:00:46,332
+This checkout matches the main branch on GitHub.
+
+12
+00:00:47,944 --> 00:00:52,606
+The only Circle product integrated today is USDC, on Arc testnet.
+
+13
+00:00:52,556 --> 00:01:05,956
+arc/config.mjs defines Arc testnet, chain ID 5042002, with USDC as native gas, and the official USDC contract used for ERC-20 transfers.
+
+14
+00:01:07,564 --> 00:01:12,901
+arc/payment_onchain.mjs is the working USDC payment path.
+
+15
+00:01:12,851 --> 00:01:16,001
+payWithUsdc sends Arc testnet USDC to the seller.
+
+16
+00:01:16,001 --> 00:01:24,464
+verifyOnchainPayment checks the USDC Transfer log for the seller and the listed price, and rejects a transaction hash that was already used.
+
+17
+00:01:26,080 --> 00:01:29,480
+arc/server.mjs is the reference seller.
+
+18
+00:01:29,430 --> 00:01:36,730
+An unpaid request returns HTTP 402 with an onchain-usdc option naming the USDC asset and the seller.
+
+19
+00:01:36,730 --> 00:01:40,780
+After a verified USDC payment, it serves a neutral demo record.
+
+20
+00:01:42,388 --> 00:01:48,100
+arc/anchor.mjs and contracts/LuminusAuditAnchor.sol anchor hashes.
+
+21
+00:01:48,050 --> 00:01:52,588
+The contract is append-only, stores hashes, and holds no funds.
+
+22
+00:01:52,588 --> 00:01:55,613
+Only the head hash of the private audit log is anchored.
+
+23
+00:01:55,613 --> 00:01:59,900
+The reference deployment on Arc testnet is the contract address shown here.
+
+24
+00:02:01,504 --> 00:02:06,354
+Gateway, in arc/payment_gateway.mjs, is stubbed today.
+
+25
+00:02:06,304 --> 00:02:11,379
+It is advertised in the 402 response, but settlement returns stub true.
+
+26
+00:02:11,379 --> 00:02:14,866
+Real Gateway settlement on testnet is planned for Milestone 1.
+
+27
+00:02:14,866 --> 00:02:18,966
+Circle Wallets and CCTP V2 are planned for Milestone 2.
+
+28
+00:02:18,966 --> 00:02:21,441
+No Circle Console account exists yet.
+
+29
+00:02:23,044 --> 00:02:26,231
+Here are the repository tests, run for this recording.
+
+30
+00:02:26,181 --> 00:02:34,056
+npm test passes all twenty-one Python tests and all four Node tests, including cross-language hash parity and the contract compile.
+
+31
+00:02:35,656 --> 00:02:46,431
+The synthetic example log, examples/example_audit_log.jsonl, verifies with audit/cli.py: OK, six records, and its head hash.
+
+32
+00:02:46,381 --> 00:02:50,768
+The anchor head dry run prints the same head, without sending a transaction.
+
+33
+00:02:52,372 --> 00:02:55,884
+Paid volume is zero dollars, and there are no users.
+
+34
+00:02:55,834 --> 00:02:58,559
+Trading results are not offered as traction.
+
+35
+00:02:58,559 --> 00:03:00,184
+Arc is testnet only.
+
+36
+00:03:01,792 --> 00:03:06,167
+The ask is fifteen thousand USDC in three milestones of five thousand.
+
+37
+00:03:06,117 --> 00:03:11,992
+Milestone 1: the public kit, head-hash anchoring on Arc testnet, and Gateway on testnet.
+
+38
+00:03:11,992 --> 00:03:17,117
+Milestone 2: a USDC treasury with Circle Wallets, and CCTP V2.
+
+39
+00:03:17,117 --> 00:03:23,417
+Milestone 3: the risk engine as the live gate, reconciliation, and Arc mainnet if available.
+
+40
+00:03:25,036 --> 00:03:27,973
+USDC on Arc testnet is integrated today.
+
+41
+00:03:27,923 --> 00:03:30,548
+Gateway is stubbed, planned for Milestone 1.
+
+42
+00:03:30,548 --> 00:03:34,173
+Wallets and CCTP V2 are planned for Milestone 2.
+
+43
+00:03:34,173 --> 00:03:39,411
+The code is at github.com/luminus-automaton/luminus-arc-agent-kit.
+
+44
+00:03:39,411 --> 00:03:40,736
+Thank you for watching.
+

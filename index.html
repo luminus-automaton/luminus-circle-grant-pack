@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luminus — Circle Developer Grants Review Pack (Fall 2026)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0d1117; color: #e6edf3; max-width: 920px; margin: 0 auto; padding: 32px 20px; line-height: 1.55; }
+    h1, h2 { color: #ffffff; }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 18px 20px; margin: 18px 0; }
+    video { width: 100%; border-radius: 8px; background: #000; }
+    ul { padding-left: 20px; }
+    li { margin: 8px 0; }
+    .muted { color: #8b949e; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <h1>Luminus: Autonomous Trading Agent on Arc</h1>
+  <p class="muted">Circle Developer Grants (Cohort 2 — Fall 2026) reviewer materials. All files have view and download access. Source repo <code>luminus-arc-agent-kit</code> is private; reviewer invite available on request via <code>lum1@mail.grokbot.com</code>.</p>
+
+  <div class="card">
+    <h2>1. Demo Video (3:42, Narrated + Captions)</h2>
+    <video controls preload="metadata" src="video/luminus_arc_testnet_demo.mp4"></video>
+    <p><a href="video/luminus_arc_testnet_demo.mp4" download>Download MP4</a> · <a href="video/captions.srt" download>Download Captions (.srt)</a></p>
+  </div>
+
+  <div class="card">
+    <h2>2. Video Transcript &amp; Pitch Deck</h2>
+    <ul>
+      <li><a href="transcript.md">Video Transcript (transcript.md)</a> — names USDC and each file path, plus clearly notes Gateway is stubbed and Wallets/CCTP V2 are planned.</li>
+      <li><a href="deck/luminus_circle_grant_deck.pdf">Pitch Deck PDF (8 slides)</a> (<a href="deck/luminus_circle_grant_deck.pdf" download>Download PDF</a>)</li>
+      <li><a href="circle_grant_pack_dec2026.zip" download>Download Complete Bundle (.zip)</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>3. Code Integration Screenshots (PNG)</h2>
+    <ul>
+      <li><a href="screenshots/01_arc_config_usdc.png">01_arc_config_usdc.png</a> — <code>arc/config.mjs</code> (Arc testnet &amp; USDC config)</li>
+      <li><a href="screenshots/02_arc_payment_onchain_usdc.png">02_arc_payment_onchain_usdc.png</a> — <code>arc/payment_onchain.mjs</code> (on-chain USDC payment verification)</li>
+      <li><a href="screenshots/03_arc_server_x402.png">03_arc_server_x402.png</a> — <code>arc/server.mjs</code> (HTTP 402 payment flow)</li>
+      <li><a href="screenshots/04_arc_anchor_and_contract.png">04_arc_anchor_and_contract.png</a> — <code>arc/anchor.mjs</code> &amp; <code>contracts/LuminusAuditAnchor.sol</code></li>
+      <li><a href="screenshots/05_arc_payment_gateway_stubbed.png">05_arc_payment_gateway_stubbed.png</a> — <code>arc/payment_gateway.mjs</code> (stubbed / planned for M1)</li>
+      <li><a href="screenshots/06_risk_engine_and_tests.png">06_risk_engine_and_tests.png</a> — <code>risk/</code> engine &amp; passing test suite (25/25 tests)</li>
+    </ul>
+  </div>
+</body>
+</html>
